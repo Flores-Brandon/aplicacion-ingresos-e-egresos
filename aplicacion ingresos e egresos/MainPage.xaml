@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="aplicacion_ingresos_e_egresos.MainPage"
+             BackgroundColor="#F0F2F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <Border BackgroundColor="White" 
+                    StrokeShape="RoundRectangle 20" 
+                    StrokeThickness="0"
+                    Padding="20"
+                    Shadow="{Shadow Brush=Black, Opacity=0.1, Radius=10, Offset='0,5'}">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Grid HeightRequest="220" WidthRequest="220" HorizontalOptions="Center">
+                        <Border Stroke="#E0E0E0" StrokeThickness="15"
+                                HeightRequest="200" WidthRequest="200"
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                StrokeShape="RoundRectangle 100"/>
+
+                        <Border x:Name="circleBorder"
+                                Stroke="#2196F3" StrokeThickness="15"
+                                HeightRequest="200" WidthRequest="200"
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                StrokeShape="RoundRectangle 100" Opacity="0.8"/>
+
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="Saldo Total" TextColor="#90A4AE" FontSize="12" HorizontalOptions="Center"/>
+                            <Label x:Name="lblSaldo" Text="$0.00" FontSize="32" FontAttributes="Bold" TextColor="#263238" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="Auto, *">
+                            <HorizontalStackLayout Grid.Column="0" Spacing="5">
+                                <Label Text="🔴 Gastado" FontSize="11" TextColor="#F44336" FontAttributes="Bold"/>
+                                <Label Text="/" FontSize="11" TextColor="Gray"/>
+                                <Label Text="🟢 Disponible" FontSize="11" TextColor="#4CAF50" FontAttributes="Bold"/>
+                            </HorizontalStackLayout>
+                            <Label x:Name="lblPorcentaje" Text="0%" FontSize="12" FontAttributes="Bold" TextColor="#546E7A" Grid.Column="1" HorizontalOptions="End"/>
+                        </Grid>
+
+                        <Border StrokeShape="RoundRectangle 6" StrokeThickness="0" HeightRequest="12" BackgroundColor="#E0E0E0" Padding="0">
+                            <Grid x:Name="gridBarra" ColumnDefinitions="0*, 1*">
+                                <BoxView Grid.Column="0" 
+                                     BackgroundColor="#F44336" 
+                                     CornerRadius="6,0,6,0"
+                                     HorizontalOptions="Fill" />
+                                                    <BoxView Grid.Column="1" 
+                                     BackgroundColor="#4CAF50" 
+                                     CornerRadius="0,6,0,6"
+                                     HorizontalOptions="Fill" />
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                <Button Grid.Column="0" Text="+ Ingreso" Clicked="OnIngresoClicked" 
+                        BackgroundColor="#4CAF50" TextColor="White" 
+                        CornerRadius="15" HeightRequest="55" FontAttributes="Bold" 
+                        Shadow="{Shadow Brush=Black, Opacity=0.2, Radius=5}"/>
+
+                <Button Grid.Column="1" Text="- Egreso" Clicked="OnEgresoClicked" 
+                        BackgroundColor="#F44336" TextColor="White" 
+                        CornerRadius="15" HeightRequest="55" FontAttributes="Bold"
+                        Shadow="{Shadow Brush=Black, Opacity=0.2, Radius=5}"/>
+            </Grid>
+
+            <Button x:Name="btnDeshacer"
+                    Text="↩ Me equivoqué, deshacer último"
+                    Clicked="OnDeshacerClicked"
+                    BackgroundColor="#FFF3E0" 
+                    TextColor="#FF9800" 
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HorizontalOptions="Center"
+                    Padding="15,0"
+                    HeightRequest="35"/>
+
+            <VerticalStackLayout Spacing="10">
+                <Button x:Name="btnVerHistorial"
+                        Text="Ver Movimientos Recientes ▼" 
+                        Clicked="OnVerHistorialClicked"
+                        BackgroundColor="Transparent" 
+                        TextColor="#1976D2" 
+                        FontAttributes="Bold"/>
+
+                <CollectionView x:Name="listaTransacciones" HeightRequest="300" IsVisible="False">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,5" Padding="15" CornerRadius="12" HasShadow="False" BorderColor="#E0E0E0" BackgroundColor="White">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="{Binding Concepto}" FontAttributes="Bold" FontSize="15" TextColor="#37474F"/>
+                                        <Label Text="{Binding Fecha, StringFormat='{0:dd MMM, yyyy}'}" FontSize="11" TextColor="#90A4AE"/>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding Monto, StringFormat='${0:F2}'}" 
+                                           TextColor="{Binding ColorTipo}" 
+                                           VerticalOptions="Center" FontAttributes="Bold" FontSize="15"/>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
